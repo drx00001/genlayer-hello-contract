@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GenLayer Milestone Escrow</title>
+  <style>
+    body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;color:#161616;background:#f7f7f4}
+    main{max-width:920px;margin:0 auto;padding:40px 20px}
+    h1{margin:0 0 8px;font-size:34px}
+    p{color:#555;line-height:1.55}
+    label{display:block;margin:18px 0 8px;font-weight:700}
+    input,textarea{width:100%;box-sizing:border-box;border:1px solid #cfcfc8;border-radius:8px;padding:12px;font:inherit;background:white}
+    textarea{min-height:120px;resize:vertical}
+    button,a.button{display:inline-flex;align-items:center;justify-content:center;margin-top:18px;border:0;border-radius:8px;padding:12px 16px;font:inherit;font-weight:700;color:white;background:#111;text-decoration:none;cursor:pointer}
+    pre{overflow:auto;border-radius:8px;padding:16px;background:#202020;color:#f1f1e8}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>GenLayer Milestone Escrow</h1>
+    <p>Prepare a GenLayer milestone contract and submit evidence for AI-validator adjudication.</p>
+    <div class="grid">
+      <section>
+        <label for="title">Milestone title</label>
+        <input id="title" value="GenLayer project contribution">
+        <label for="criteria">Acceptance criteria</label>
+        <textarea id="criteria">The GitHub repository must include a real GenLayer Intelligent Contract, a clear use case, and app logic that explains how users interact with the contract.</textarea>
+        <label for="evidence">Evidence</label>
+        <textarea id="evidence">GitHub repository: https://github.com/drx00001/genlayer-hello-contract</textarea>
+        <button id="build">Build submission</button>
+        <a class="button" href="https://studio.genlayer.com/contracts" target="_blank" rel="noreferrer">Open GenLayer Studio</a>
+      </section>
+      <section>
+        <label>Constructor args</label>
+        <pre id="constructor"></pre>
+        <label>submit_evidence argument</label>
+        <pre id="submission"></pre>
+      </section>
+    </div>
+  </main>
+  <script>
+    const fields = ["title", "criteria", "evidence"].reduce((all, id) => {
+      all[id] = document.getElementById(id);
+      return all;
+    }, {});
+    function render() {
+      document.getElementById("constructor").textContent = JSON.stringify([fields.title.value, fields.criteria.value], null, 2);
+      document.getElementById("submission").textContent = JSON.stringify([fields.evidence.value], null, 2);
+    }
+    document.getElementById("build").addEventListener("click", render);
+    render();
+  </script>
+</body>
+</html>
